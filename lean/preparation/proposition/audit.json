@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET starts at zero and EXAMPLE has constant term one. The coefficient type admits negative entries such as a(2) = −4.",
+      "clause": "series-domain",
+      "conclusion": "The target applies integer remainder modulo four to the coefficient of the candidate series at the original index.",
+      "definitions": "The source introduces the ordinary series with coefficients a(n). Lean reads the indexed coefficient as coeff n A over ℤ.",
+      "dependencies": "Mathlib PowerSeries supplies constantCoeff, coeff and subst. The upstream generatingSeries is built as mk a.",
+      "hypotheses": "The integer coefficient domain is built into PowerSeries ℤ. The residue assertion restricts A by hannaA378581IsGF.",
+      "nonvacuity": "The fixed generating_equation supplies a normalized integer series with the prescribed equation.",
+      "quantifiers": "A ranges over all formal power series over ℤ, with natural numbers as the indices of their coefficients.",
+      "scope_and_credit": "The integer sequence and its ordinary generating series come from Hanna’s A378581 NAME, OFFSET, FORMULA and EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a square in ℕ. The explicit first branch gives one at zero, as in NAME and FORMULA (1).",
+      "clause": "theta-series",
+      "conclusion": "The definition gives one at zero, two at each positive square and zero at each positive nonsquare.",
+      "definitions": "The source theta series is one plus twice the sum of x raised to k squared. A positive square has a unique positive root.",
+      "dependencies": "The fixed coeff_thetaSeries exposes the same coefficients, so the candidate can identify the two theta series by extensionality.",
+      "hypotheses": "The series is formal. Its coefficients are taken by index, with each positive square arising from exactly one summand.",
+      "nonvacuity": "The source theta expansion lists the terms at 1, 4 and 9, where the frozen definition gives coefficient two.",
+      "quantifiers": "The coefficient definition covers every natural index. The summation roots on the source side are positive integers.",
+      "scope_and_credit": "Hanna defines the theta expression in A378581 NAME and FORMULA (1). TrureTuring supplies the formal coefficient definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the substitution equation also forces a(0) = 1, because the inner constant term vanishes.",
+      "clause": "normalized-product-substitution",
+      "conclusion": "A.subst (X * A) = hannaA378581Theta is the formal series equality in NAME and FORMULA (1).",
+      "definitions": "The product-substitution equation is A evaluated at X times A. The inner series X times A has zero constant term.",
+      "dependencies": "Mathlib PowerSeries.Substitution defines subst. The fixed generating_equation uses that operation with the same product.",
+      "hypotheses": "A has constant coefficient one according to the source expansion. This is the first conjunct of hannaA378581IsGF.",
+      "nonvacuity": "The witness supplied by generating_equation has both properties, matching the normalization and product equation.",
+      "quantifiers": "For each A : PowerSeries ℤ the predicate requires normalization and the substitution identity as one conjunction.",
+      "scope_and_credit": "The product argument comes from A378581. The related A378580 entry instead uses a quotient and defines a distinct sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has a₀ = 1, with the square and nonsquare residue laws beginning at n = 1.",
+      "clause": "existence",
+      "conclusion": "The frozen target explicitly includes solvability of the defining equation alongside the residue assertion.",
+      "definitions": "The required witness satisfies hannaA378581IsGF, which combines the constant term and product-substitution conditions.",
+      "dependencies": "The proof wrapper uses generating_equation after identifying the target theta series with the fixed thetaSeries.",
+      "hypotheses": "The existential conjunct has no free parameter. The OEIS definition and expansion already designate a concrete series.",
+      "nonvacuity": "The fixed generating_equation proves the required conditions for generatingSeries, providing a witness.",
+      "quantifiers": "The first conjunct existentially quantifies a witness among integer formal power series.",
+      "scope_and_credit": "Existence formalizes the defined series in Hanna’s entry. The wording of COMMENTS proposes the residue rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero belongs to the series and is outside both residue laws. The source places no upper bound on n.",
+      "clause": "universal-positive-scope",
+      "conclusion": "Both residue biconditionals hold for every normalized solution and every positive index.",
+      "definitions": "The source coefficient belongs to its named A(x). The fixed generating_unique identifies every normalized solution with this series.",
+      "dependencies": "Generating_unique identifies the coefficient functions. The fixed hanna_conjecture accepts an arbitrary positive natural index.",
+      "hypotheses": "The series condition is hannaA378581IsGF. Strict positivity enforces the source’s n > 0.",
+      "nonvacuity": "The fixed generating_equation supplies a solution, and the natural index 1 satisfies strict positivity.",
+      "quantifiers": "The quantifiers range over each normalized solution A and then each n : ℕ with 0 < n.",
+      "scope_and_credit": "Hanna states the law for a named series. The fixed uniqueness statement justifies quantifying over every normalized solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The examples a(1) = 2 and a(4) = −206 both have residue two, including the negative coefficient.",
+      "clause": "square-residue",
+      "conclusion": "The source writes iff, so being a square is equivalent to residue two, as in the frozen target.",
+      "definitions": "The left side is the integer coefficient modulo four equal to two. IsSquare n means a natural number squares to n.",
+      "dependencies": "The first conjunct of hanna_conjecture gives the biconditional after the rewrite by generating_unique.",
+      "hypotheses": "The clause applies to the normalized product-substitution solutions and requires 0 < n.",
+      "nonvacuity": "Positive square indices exist, including 1 and 4. The fixed generating_equation supplies a normalized series.",
+      "quantifiers": "For every normalized A and every positive natural n, the statement gives both directions of a biconditional.",
+      "scope_and_credit": "Hanna states the square clause. The dated OEIS comment attributes the full residue proof to Dev D. Goyal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At nonsquare index 2 the source gives a(2) = −4, which is divisible by four. At zero normalization governs.",
+      "clause": "nonsquare-residue",
+      "conclusion": "The source gives nonsquare implies residue zero. The converse follows because a square has residue two, distinct from zero.",
+      "definitions": "Integer divisibility by four is remainder zero modulo four. The predicate ¬ IsSquare n is the complementary index case.",
+      "dependencies": "The second conjunct of hanna_conjecture gives the full biconditional after the series and coefficients are identified.",
+      "hypotheses": "The clause assumes n > 0 and the normalized equation. At a square index the first clause forces residue two.",
+      "nonvacuity": "Index 2 is a positive nonsquare and the fixed generating_equation supplies a solution to which the law applies.",
+      "quantifiers": "For each normalized A and positive n the nonsquare clause is a second biconditional paired with the square clause.",
+      "scope_and_credit": "Both residue clauses describe one conjecture from Hanna’s comment. A378580 separately asks for the quotient series radius.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "587c827a88fae982c4d3b3f514632ba7a132371263c8df2c451ead6e4ef92fd9",
+  "repository": "lean4human/L4H-20261210-114722-FB4F-HannaA378581ThetaSelfCompositionModFour",
+  "reviewer_operation": "site-review-Plxdy4LftG3-XCFBFwrcVBr74OTsK3dJVNx5VJy7sPY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact README and Target excerpts cover solvability, all normalized solutions, positivity, and both residue biconditionals, together with the coefficient domain, normalization and defining theta equation. The fixed OEIS NAME and FORMULA (1) give the product substitution, OFFSET and EXAMPLE fix index zero and a(0) = 1, and COMMENTS line 200 gives the full residue rule. The square case and distinct residues also give the nonsquare converse. The dated Goyal comment supplies proof credit. The A378580 quotient congruence and radius question concern a different generating series.",
+  "source_digest": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8",
+  "target_id": "proposition"
+}
