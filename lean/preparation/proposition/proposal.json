@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb{Z}[[x]]$ with $A(x)=\\sum_{n\\ge 0}a(n)x^n$",
+      "id": "series-domain",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), hannaA378581IsGF A →\n      ∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\theta_3(x)=1+2\\sum_{k\\ge1}x^{k^2}",
+      "id": "theta-series",
+      "lean_fragment": "noncomputable def hannaA378581Theta : PowerSeries ℤ := by\n  classical\n  exact mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work over $\\mathbb{Z}[[x]]$ with $A(x)=\\sum_{n\\ge 0}a(n)x^n$ and $A(0)=1$. Use formal composition in the defining equation $$A\\bigl(xA(x)\\bigr)=\\theta_3(x)=1+2\\sum_{k\\ge1}x^{k^2}.$$ The inner series $xA(x)$ has zero constant term. The sequence starts at $n=0$.",
+      "id": "normalized-product-substitution",
+      "lean_fragment": "def hannaA378581IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧ A.subst (X * A) = hannaA378581Theta",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the defining equation has a solution.",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, hannaA378581IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such solution and every positive integer $n$,",
+      "id": "universal-positive-scope",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), hannaA378581IsGF A →\n      ∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that $a(n)$ is congruent to $2$ modulo $4$ exactly when $n$ is a perfect square",
+      "id": "square-residue",
+      "lean_fragment": "(coeff n A % 4 = 2 ↔ IsSquare n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and to $0$ modulo $4$ exactly when $n$ is not a perfect square.",
+      "id": "nonsquare-residue",
+      "lean_fragment": "(coeff n A % 4 = 0 ↔ ¬ IsSquare n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fccf78bd42cf1ded7c0c4bd4f6af813e2a354b23",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence of an integer formal series solving the normalized product-substitution equation and the two residue biconditionals at each positive index of every such solution.",
+      "credit": "Paul D. Hanna posed the residue conjecture in OEIS A378581. The 7 November 2026 comment credits Dev D. Goyal’s proof note. The fixed TrureTuring module supplies the formal proofs.",
+      "motivation": "The residue law identifies the entire reduction of the generating series modulo four. Its constant coefficient supplies the index-zero term.",
+      "statement": "Show that the defining equation has a solution. For every such solution and every positive integer $n$, prove that $a(n)$ is congruent to $2$ modulo $4$ exactly when $n$ is a perfect square, and to $0$ modulo $4$ exactly when $n$ is not a perfect square.",
+      "title": "Hanna’s OEIS A378581 conjecture on theta self-composition coefficients modulo 4"
+    },
+    "zh": {
+      "contribution": "目标同时要求归一化整数形式幂级数解的存在性，以及所有这类解在每个正指标的两个余数等价式。",
+      "credit": "Paul D. Hanna 在 OEIS A378581 提出余数猜想。2026 年 11 月 7 日的条目评论将书面证明归功于 Dev D. Goyal。固定的 TrureTuring 模块提供形式化证明。",
+      "motivation": "平方与非平方两种情况确定生成函数在每个正指标的模四余数，归一化补足常数项。",
+      "statement": "证明定义方程有解。对每个这样的解及每个正整数 $n$，证明 $a(n)$ 模 $4$ 余 $2$ 当且仅当 $n$ 是完全平方数，模 $4$ 余 $0$ 当且仅当 $n$ 不是完全平方数。",
+      "title": "Hanna 的 OEIS A378581 猜想：西塔自复合生成函数的系数模 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114722-FB4F-HannaA378581ThetaSelfCompositionModFour",
+  "review_scope": {
+    "boundary_cases": "Index zero is the constant term and is excluded from both residue clauses. Theta has a separate zero branch before testing for a square.",
+    "correspondence": {
+      "conclusion": "The target asserts existence and both residue biconditionals at every positive index of every normalized solution.",
+      "correspondence": "The theta coefficients and product substitution match the source definition. The square biconditional and distinct residues give the converse in the nonsquare clause. The fixed uniqueness theorem identifies all normalized solutions with the source’s single named series.",
+      "definitions": "The coefficient domain is ℤ. The theta series has coefficients one at zero, two at positive squares and zero at positive nonsquares. Mathlib subst applies A to the product of X and A.",
+      "hypotheses": "The series condition joins constant coefficient one and the product substitution identity. The residue assertion assumes this condition and a strictly positive natural index.",
+      "reviewer": "site-review-Plxdy4LftG3-XCFBFwrcVBr74OTsK3dJVNx5VJy7sPY",
+      "scope": "The target includes the full A378581 residue conjecture and explicit existence of its underlying series. A378580 concerns a distinct quotient series and has its own radius question.",
+      "source_statement": "OEIS A378581 COMMENTS paragraph one gives the square-residue biconditional and divisibility by four at nonsquare positive indices. NAME and FORMULA (1) define the sequence. OFFSET and EXAMPLE fix the starting index and constant term."
+    },
+    "dependencies": "Mathlib supplies PowerSeries.Substitution. At the fixed upstream revision, coeff_thetaSeries, generating_equation, generating_unique and hanna_conjecture support the candidate proof.",
+    "domains": "The series has integer coefficients at natural-number indices, with formal composition at a zero-constant inner series.",
+    "nonvacuity": "The fixed generating_equation provides a witness. The indices 1 and 2 give square and nonsquare instances, respectively.",
+    "preparer": "site-publication-fccf78bd42cf1ded7c0c4bd4f6af813e2a354b23",
+    "reviewer": "site-review-Plxdy4LftG3-XCFBFwrcVBr74OTsK3dJVNx5VJy7sPY",
+    "source_sha256": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8",
+    "target_digest": "456f528a7c153580df7847fa095edea86e8ba7cf2f5755375cc4699bf60dd283"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A378581, COMMENTS, first paragraph. See NAME and FORMULA (1) for the generating equation, and OFFSET and EXAMPLE for the indexing.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the residue conjecture in A378581. The entry’s 7 November 2026 comment credits Dev D. Goyal’s proof note for the full positive-index claim. The cited TrureTuring formalization covers every positive index and identifies the series by its defining equation and uniqueness.",
+    "revision": "fccf78bd42cf1ded7c0c4bd4f6af813e2a354b23",
+    "sha256": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8"
+  },
+  "source_digest": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8",
+  "sources": {
+    "README.md": {
+      "sha256": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The Jacobi theta series used in OEIS A378581. -/\nnoncomputable def hannaA378581Theta : PowerSeries ℤ := by\n  classical\n  exact mk fun n => if n = 0 then 1 else if IsSquare n then 2 else 0\n\n/-- The normalized product substitution equation in OEIS A378581. -/\ndef hannaA378581IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧ A.subst (X * A) = hannaA378581Theta\n\n/-- Hanna's A378581 residue conjecture at all positive indices. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, hannaA378581IsGF A) ∧\n    ∀ (A : PowerSeries ℤ), hannaA378581IsGF A →\n      ∀ (n : ℕ), 0 < n →\n        (coeff n A % 4 = 2 ↔ IsSquare n) ∧\n          (coeff n A % 4 = 0 ↔ ¬ IsSquare n)\n",
+    "state": "preparing",
+    "target_digest": "456f528a7c153580df7847fa095edea86e8ba7cf2f5755375cc4699bf60dd283"
+  },
+  "target_id": "proposition"
+}

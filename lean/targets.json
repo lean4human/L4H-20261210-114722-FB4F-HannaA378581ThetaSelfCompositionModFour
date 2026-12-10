@@ -24,6 +24,30 @@
           "value": "这条规律表明 $A(x)$ 与 $\\theta_3(x)$ 逐项模 $4$ 化简后是同一个级数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is the constant term and is excluded from both residue clauses. Theta has a separate zero branch before testing for a square.",
+        "correspondence": {
+          "conclusion": "The target asserts existence and both residue biconditionals at every positive index of every normalized solution.",
+          "correspondence": "The theta coefficients and product substitution match the source definition. The square biconditional and distinct residues give the converse in the nonsquare clause. The fixed uniqueness theorem identifies all normalized solutions with the source’s single named series.",
+          "definitions": "The coefficient domain is ℤ. The theta series has coefficients one at zero, two at positive squares and zero at positive nonsquares. Mathlib subst applies A to the product of X and A.",
+          "hypotheses": "The series condition joins constant coefficient one and the product substitution identity. The residue assertion assumes this condition and a strictly positive natural index.",
+          "reviewer": "site-review-Plxdy4LftG3-XCFBFwrcVBr74OTsK3dJVNx5VJy7sPY",
+          "scope": "The target includes the full A378581 residue conjecture and explicit existence of its underlying series. A378580 concerns a distinct quotient series and has its own radius question.",
+          "source_statement": "OEIS A378581 COMMENTS paragraph one gives the square-residue biconditional and divisibility by four at nonsquare positive indices. NAME and FORMULA (1) define the sequence. OFFSET and EXAMPLE fix the starting index and constant term."
+        },
+        "dependencies": "Mathlib supplies PowerSeries.Substitution. At the fixed upstream revision, coeff_thetaSeries, generating_equation, generating_unique and hanna_conjecture support the candidate proof.",
+        "domains": "The series has integer coefficients at natural-number indices, with formal composition at a zero-constant inner series.",
+        "evidence": {
+          "audit_sha256": "0ae0e1402cef926c54b5591cd2614c981f4a3137c497c13deac8c2e9e32b6ce6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "587c827a88fae982c4d3b3f514632ba7a132371263c8df2c451ead6e4ef92fd9"
+        },
+        "nonvacuity": "The fixed generating_equation provides a witness. The indices 1 and 2 give square and nonsquare instances, respectively.",
+        "preparer": "site-publication-fccf78bd42cf1ded7c0c4bd4f6af813e2a354b23",
+        "reviewer": "site-review-Plxdy4LftG3-XCFBFwrcVBr74OTsK3dJVNx5VJy7sPY",
+        "source_sha256": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8",
+        "target_digest": "456f528a7c153580df7847fa095edea86e8ba7cf2f5755375cc4699bf60dd283"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fccf78bd42cf1ded7c0c4bd4f6af813e2a354b23",
         "sha256": "af8b89e82565942b98f2bca889ab1bd601944898542282bdeb5a38b49147c7a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "456f528a7c153580df7847fa095edea86e8ba7cf2f5755375cc4699bf60dd283"
     }
   }
